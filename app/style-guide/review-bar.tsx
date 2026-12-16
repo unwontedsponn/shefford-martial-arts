@@ -5,7 +5,7 @@ import { ChevronDown } from "lucide-react";
 const sections = {
   preview: "Homepage hero",
   disciplines: "Disciplines",
-  clubs: "Class details",
+  clubs: "Clubs & classes",
   timetable: "Timetable",
   colours: "Colour",
   layout: "Layout & motion",

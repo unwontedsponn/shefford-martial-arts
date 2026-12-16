@@ -14,15 +14,18 @@ export function Hero({
     <section className="hero">
       <div className="wrap">
         <div>
-          <p className="label ruled">Shefford &amp; Clifton, Bedfordshire</p>
+          <p className="label ruled">
+            Shefford &amp; surrounding villages, Bedfordshire
+          </p>
           <h1 className="display">
             Martial arts. <span>Closer than you think.</span>
           </h1>
         </div>
         <div>
           <p className="intro">
-            {/* Discover independent martial arts clubs in Shefford and Clifton. Explore each discipline and find a time to train. */}
-            Discover martial arts on your doorstep. Explore independent clubs in Shefford and Clifton, find a class that suits you and take the first step.
+            Discover martial arts on your doorstep. Explore independent clubs in
+            Shefford and the surrounding villages, find a class that suits you
+            and take the first step.
           </p>
           <div className="actions">
             <ActionLink href={disciplines}>
@@ -105,8 +108,9 @@ export function SiteFooter() {
             <Brand />
           </Link>
           <p>
-            Independent clubs in Shefford and Clifton, Bedfordshire. Each club
-            sets its own fees and membership arrangements.
+            Independent clubs in Shefford and the surrounding villages,
+            Bedfordshire. Each club sets its own fees and membership
+            arrangements.
           </p>
           <nav aria-label="Footer">
             <Link href="/disciplines">Disciplines</Link>
@@ -117,7 +121,7 @@ export function SiteFooter() {
           </nav>
         </div>
         <div className="footer-base">
-          <small>© Shefford &amp; Clifton Martial Arts</small>
+          <small>© Shefford Martial Arts</small>
           <a href="#start">
             Back to top <ArrowUp size={18} aria-hidden />
           </a>

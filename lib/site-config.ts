@@ -1,6 +1,6 @@
 import type { Publication } from "../types/index";
 
-export const siteName = "Shefford & Clifton Martial Arts";
+export const siteName = "Shefford Martial Arts";
 
 export type Page = Publication & {
   path: string;
@@ -10,9 +10,9 @@ export type Page = Publication & {
 
 export const home: Page = {
   path: "/",
-  title: siteName,
+  title: siteName + " | Local Clubs & Classes",
   description:
-    "Explore independent martial arts clubs in Shefford and Clifton, Bedfordshire. Compare disciplines, check weekly training times and plan a first visit.",
+    "Discover martial arts classes in Shefford and the surrounding villages. Explore local clubs, disciplines, training times and information for beginners.",
   verification: "pending",
   publication: "draft",
 };
@@ -31,17 +31,17 @@ export const sections = {
   disciplines: section(
     "/disciplines",
     "Disciplines",
-    "Compare ways to practise martial arts and discover what a first class might involve in Shefford and Clifton.",
+    "Compare ways to practise martial arts and discover what a first class might involve in Shefford and the surrounding villages.",
   ),
   clubs: section(
     "/clubs",
     "Local clubs",
-    "Find independent clubs in Shefford and Clifton, meet their instructors and check arrangements for a visit.",
+    "Find independent clubs in Shefford and the surrounding villages, meet their instructors and check arrangements for a visit.",
   ),
   timetable: section(
     "/timetable",
     "Weekly timetable",
-    "Check class days, times and venues for martial arts training in Shefford and Clifton, Bedfordshire.",
+    "Check class days, times and venues for martial arts training in Shefford and the surrounding villages, Bedfordshire.",
   ),
   beginners: section(
     "/getting-started",
@@ -50,7 +50,7 @@ export const sections = {
   ),
   about: section(
     "/about",
-    "About the collective",
+    "About the project",
     "Why this Bedfordshire guide brings independent martial arts clubs together and how each club runs its own classes.",
   ),
 };

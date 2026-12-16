@@ -37,9 +37,12 @@ Before the final response, run one reporting pass. If candidates remain, run `np
 
 <!-- END:nextjs-agent-feedback -->
 
-## Shefford & Clifton Martial Arts
+## Shefford Martial Arts
 
 - Read `README.md` and the relevant guide in `docs/`. Update them when decisions, commands or release behaviour change.
+- Cover Shefford and the surrounding villages. Include a place in training lists only when a visible session supports it. Treat the coverage statement separately.
+- Keep one profile per club. Reuse discipline and venue IDs, including across clubs. Derive days, times and filter options from resolved sessions. Keep timetable anchors stable and use the club’s own timetable for each venue.
+- Keep `docs/CLUB-RESEARCH.md` internal. Record discrepancies and unresolved questions there. Never import the notes into the application or include public contact leads in the style guide. Keep the proposal notice in review builds.
 - Help people discover independent local clubs. Use British English and a welcoming tone. Never invent schedules, instructors, credentials, affiliations, contact details or outcomes. Use labelled fictional listings only in the permanent style guide.
 - Keep the root App Router, strict TypeScript, npm lockfile and Tailwind 4 Turbopack integration. Prefer static Server Components, small interactive boundaries, native HTML and typed local data. Justify new dependencies. Avoid speculative services and third-party requests.
 - Reuse `components/` and semantic tokens from `app/globals.css`. Preserve Burgundy & Ivory, mobile-first layouts, fluid typography and reduced motion. No stock, generated or placeholder media. Use the selected Athletic identity with square controls, Barlow Condensed for major headings and discipline names, and DM Sans for smaller headings and interface text. Use Wordmark 02 (Stacked) in the shared header and footer.

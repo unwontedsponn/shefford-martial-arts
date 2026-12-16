@@ -8,10 +8,13 @@ import { ActionLink } from "./ui/action";
 export function ClubList({
   clubs,
   classes,
+  example = false,
 }: {
   clubs: Club[];
+  example?: boolean;
   classes: ClassDetails[];
 }) {
+  const Heading = example ? "h3" : "h2";
   return (
     <ul className="club-list">
       {clubs.map((club) => {
@@ -19,20 +22,26 @@ export function ClubList({
         const places = [...new Set(rows.map((row) => row.venue.town))];
         return (
           <li key={club.id}>
-            <Link href={"/clubs/" + club.slug}>
+            <Link
+              href={
+                example
+                  ? "#" + (rows[0]?.session.id ?? "clubs")
+                  : "/clubs/" + club.slug
+              }
+            >
               <div>
                 <p className="label">{places.join(" · ")}</p>
-                <h2 className="heading">{club.name}</h2>
+                <Heading className="subheading">{club.name}</Heading>
               </div>
-              <div className="space-y-3">
-                {rows.map(({ discipline, session }) => (
-                  <div key={session.id}>
-                    <strong>{discipline.name}</strong>
-                    <p>
-                      {session.day} · <TimeRange {...session} />
-                    </p>
-                  </div>
-                ))}
+              <div>
+                <strong>
+                  {[...new Set(rows.map((row) => row.discipline.name))].join(
+                    " · ",
+                  )}
+                </strong>
+                <p className="support">
+                  {[...new Set(rows.map((row) => row.session.day))].join(" · ")}
+                </p>
               </div>
               <ArrowUpRight size={28} aria-hidden />
             </Link>
@@ -52,7 +61,7 @@ export function ClassFacts({
 }) {
   const { club, session, venue, discipline } = details;
   return (
-    <div className="facts" id={example ? club.slug : undefined}>
+    <div className="facts" id={session.id}>
       <h3 className="subheading">{example ? club.name : session.day}</h3>
       <dl>
         <div>
@@ -88,16 +97,21 @@ export function ClassFacts({
         <div>
           <dt>Venue</dt>
           <dd>
-            {venue.name}, {venue.town}
+            {venue.name}, {venue.address ?? venue.town}
           </dd>
         </div>
-        <div>
-          <dt>Who can join</dt>
-          <dd>
-            {[session.ages, session.level].filter(Boolean).join(". ")}
-            {session.ageNote && ". " + session.ageNote}
-          </dd>
-        </div>
+        {(session.ages || session.level) && (
+          <div>
+            <dt>Who can join</dt>
+            <dd>{[session.ages, session.level].filter(Boolean).join(". ")}</dd>
+          </div>
+        )}
+        {session.note && (
+          <div>
+            <dt>Before visiting</dt>
+            <dd>{session.note}</dd>
+          </div>
+        )}
         {session.pricing && (
           <div>
             <dt>Cost</dt>

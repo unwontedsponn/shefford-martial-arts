@@ -1,7 +1,7 @@
 import { Hero, SectionTitle } from "@/components/layout/sections";
-import { WeeklyList } from "@/components/timetable";
+import { WeekOverview, WeeklyList } from "@/components/timetable";
 import { DisciplineList } from "@/components/disciplines";
-import { ClassFacts } from "@/components/clubs";
+import { ClassFacts, ClubList } from "@/components/clubs";
 import { Notice } from "@/components/ui/fields";
 import { review } from "@/data/review";
 import { classDetails, disciplineRows } from "@/lib/directory";
@@ -29,7 +29,15 @@ export default function Guide() {
         </Notice>
         <DisciplineList items={disciplines} />
       </section>
-      <section className="wrap section split" id="clubs">
+      <section className="wrap section space-y-6" id="clubs">
+        <SectionTitle label="Example directory">Local clubs</SectionTitle>
+        <p className="reading">
+          Show each club once, even when it teaches more than one discipline or
+          meets in several villages.
+        </p>
+        <ClubList clubs={review.clubs} classes={classes} example />
+      </section>
+      <section className="wrap section pt-0 space-y-6">
         <SectionTitle label="Club profiles">Class details</SectionTitle>
         <div className="profiles">
           {classes.map((details) => (
@@ -39,7 +47,18 @@ export default function Guide() {
       </section>
       <section className="wrap section pt-0 space-y-6" id="timetable">
         <SectionTitle label="Example timetable">Weekly training</SectionTitle>
+        <p className="reading">
+          The homepage pairs each discipline with its start times. The full
+          timetable groups sessions by day and links directly to class details.
+        </p>
+        <WeekOverview classes={classes} />
         <WeeklyList classes={classes} example />
+        <p className="label">Discipline page</p>
+        <WeeklyList
+          classes={classes.filter((row) => row.discipline.id === "mt")}
+          compact
+          example
+        />
         <p className="label">Empty state</p>
         <WeeklyList classes={[]} />
       </section>

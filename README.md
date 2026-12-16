@@ -1,6 +1,12 @@
-# Shefford & Clifton Martial Arts
+# Shefford Martial Arts
 
-A local guide to independent martial arts clubs in Bedfordshire. The Athletic design uses Wordmark 02 (Stacked), Barlow Condensed, DM Sans and Burgundy & Ivory. Real listings are available for private review. Publication and indexing remain off.
+A proposed independent guide to martial arts in Shefford and the surrounding villages in Bedfordshire. The Athletic design uses Wordmark 02 (Stacked), Barlow Condensed, DM Sans and Burgundy & Ivory. Real listings are available for private review. Publication and indexing remain off.
+
+## Directory
+
+The review includes nine club profiles across six disciplines. The homepage shows local training by day. The timetable filters 16 entries by discipline and location. Sunday Tai Chi has two finishing times for one mixed class. Coverage includes Chicksands, where we have no listing yet.
+
+All club participation and publication permissions are pending. See the internal [club research and outreach notes](docs/CLUB-RESEARCH.md) for sources, conflicting details and questions. Keep these notes in the repository. The review banner explains the proposal and provides no access control.
 
 ## Local review
 
@@ -27,7 +33,7 @@ The [living style guide](http://localhost:3000/style-guide) is permanent. It wor
 | `npm run build` | Build the static App Router pages and metadata routes |
 | `npm start -- --hostname 127.0.0.1` | Serve the last build locally after stopping dev or selecting a different port |
 
-Run `npm run check` and `npm run build` before handover. Next’s CSS workers need local port access during builds. Use a supported Node version if npm reports engine warnings. The TypeScript test runner may print experimental or module detection notices.
+Run `npm run check` and verify both the private preview and fresh default build before handover. Check combined timetable filters, the empty result, keyboard reset and links to specific session details. In the default build expect 404s for all draft profiles, an empty sitemap and a crawlable, noindex style guide. Next’s CSS workers need local port access during builds. Use a supported Node version if npm reports engine warnings. The TypeScript test runner may print experimental or module detection notices.
 
 ## Environment
 

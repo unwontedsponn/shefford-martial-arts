@@ -24,7 +24,7 @@ export default function GettingStarted() {
             <Link href="/disciplines" className="inline-link">
               different disciplines
             </Link>
-            , then check which evening and location you can get to regularly.
+            , then check which day and location you can get to regularly.
           </p>
           <h3 className="subheading">Ask the instructor</h3>
           <p>
@@ -55,7 +55,7 @@ export default function GettingStarted() {
         </div>
       </div>
       <section className="wrap section split border-t border-divider">
-        <h2 className="heading">Your first evening</h2>
+        <h2 className="heading">Your first class</h2>
         <div className="reading prose-flow">
           <p>
             Confirm the start time and entrance with the club. Give yourself

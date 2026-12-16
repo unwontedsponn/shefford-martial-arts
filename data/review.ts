@@ -23,12 +23,21 @@ export const review: Directory = {
       description:
         "A Japanese martial art that explores balance, movement and control through paired practice.",
     },
+    {
+      ...demo,
+      id: "tk",
+      slug: "taekwondo",
+      name: "Taekwondo",
+      origin: "Korea",
+      description:
+        "Patterns, footwork and partner exercises bring coordination and timing together.",
+    },
   ],
   clubs: [
     {
       ...demo,
       id: "one",
-      name: "Shefford club",
+      name: "Example town club",
       slug: "example-one",
       disciplineIds: ["mt"],
       venueIds: ["a"],
@@ -36,10 +45,18 @@ export const review: Directory = {
     {
       ...demo,
       id: "two",
-      name: "Clifton club",
+      name: "Example village club",
       slug: "example-two",
       disciplineIds: ["jj"],
       venueIds: ["b"],
+    },
+    {
+      ...demo,
+      id: "three",
+      slug: "example-three",
+      name: "Example community club",
+      disciplineIds: ["tk", "mt"],
+      venueIds: ["c", "a"],
     },
   ],
   instructors: [
@@ -49,6 +66,7 @@ export const review: Directory = {
   venues: [
     { ...demo, id: "a", name: "Example hall A", town: "Shefford" },
     { ...demo, id: "b", name: "Example hall B", town: "Clifton" },
+    { ...demo, id: "c", name: "Example hall C", town: "Campton" },
   ],
   sessions: [
     {
@@ -75,6 +93,30 @@ export const review: Directory = {
       venueId: "b",
       instructorIds: ["second"],
       ages: "Adults",
+      level: "All levels",
+    },
+    {
+      ...demo,
+      id: "wed-c",
+      day: "Wednesday",
+      start: "17:00",
+      end: "18:00",
+      clubId: "three",
+      disciplineId: "mt",
+      venueId: "c",
+      instructorIds: [],
+      ages: "Juniors",
+    },
+    {
+      ...demo,
+      id: "sat-a",
+      day: "Saturday",
+      start: "10:00",
+      end: "11:30",
+      clubId: "three",
+      disciplineId: "tk",
+      venueId: "a",
+      instructorIds: [],
       level: "All levels",
     },
   ],

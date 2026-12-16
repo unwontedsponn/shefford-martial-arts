@@ -2,9 +2,9 @@
 
 ## Help people find the right class
 
-Start from a real question about travel, practice, cost, age, access or what happens on a first visit. Use an instructor’s approved language and accurate venue details. If confirmed, Muay Thai in Shefford and Japanese Ju Jitsu in Clifton each deserve a clear explanation, local club link and next session. Mention nearby towns only when genuinely relevant. Never relabel a discipline to capture boxing, kickboxing, children’s classes or self-defence queries. Avoid cloned location pages, repeated keywords and unsupported claims. See the [Google SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide).
+Start from a real question about travel, practice, cost, age, access or what happens on a first visit. Use an instructor’s approved language and accurate venue details. Shefford Martial Arts covers Shefford and the surrounding villages. The homepage title is “Shefford Martial Arts | Local Clubs & Classes”. Distinguish the editorial area from venues with listed classes. Avoid promises of training in Chicksands without a confirmed session. Mention nearby towns only when genuinely relevant. Never relabel a discipline to capture boxing, kickboxing, children’s classes or self-defence queries. Avoid cloned location pages, repeated keywords and unsupported claims. See the [Google SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide).
 
-Use stable lower-case paths and hyphenated slugs. The homepage links to `/disciplines`, `/clubs`, `/timetable`, `/getting-started` and `/about`. Discipline pages lead to club profiles through weekly sessions. The timetable links to clubs and each club links back to its discipline. Use visible breadcrumbs, preserve permanent slugs and redirect genuine replacements.
+Use stable lower-case paths and hyphenated slugs. The homepage links to `/disciplines`, `/clubs`, `/timetable`, `/getting-started` and `/about`. Discipline pages lead to club profiles through weekly sessions. Timetable links target individual class details including the venue on each club profile. Each class links back to its discipline. Filters use local state and session fragments share the profile canonical. Do not generate indexable combinations of filters or venues. Use visible breadcrumbs, preserve permanent slugs and redirect genuine replacements.
 
 ## Current controls
 
@@ -22,7 +22,7 @@ Consider [BreadcrumbList](https://schema.org/BreadcrumbList) only for a real vis
 
 ## Local presence
 
-Ask club owners to review [Business Profile eligibility](https://support.google.com/business/answer/13763036?hl=en) individually. Check authority to represent hired premises before listing a recurring class. Keep the collective off Business Profiles unless it independently qualifies. Agree consistent names, locations and contact details across club sites, venue listings and eligible profiles. Invite honest reviews from genuine students without incentives or filtering.
+Ask club owners to review [Business Profile eligibility](https://support.google.com/business/answer/13763036?hl=en) individually. Check authority to represent hired premises before listing a recurring class. Keep the guide off Business Profiles unless it independently qualifies. Agree consistent names, locations and contact details across club sites, venue listings and eligible profiles. Invite honest reviews from genuine students without incentives or filtering.
 
 Offer useful, current links to town and parish councils, community halls, existing club websites, local organisations and relevant event organisers. Link to a genuine class or venue resource where appropriate. Keep a named contact responsible for correcting stale information.
 

@@ -1,3 +1,4 @@
+import { weekdays } from "../types/index.ts";
 import type { Directory, Publication, Session } from "../types/index";
 
 export function isPublic(
@@ -84,10 +85,17 @@ export function privateReview(env: NodeJS.ProcessEnv) {
 }
 
 export function classDetails(data: Directory) {
-  return data.sessions.flatMap((session) => {
-    const details = resolveSession(data, session);
-    return details ? [details] : [];
-  });
+  return data.sessions
+    .flatMap((session) => {
+      const details = resolveSession(data, session);
+      return details ? [details] : [];
+    })
+    .sort(
+      ({ session: a }, { session: b }) =>
+        weekdays.indexOf(a.day) - weekdays.indexOf(b.day) ||
+        a.start.localeCompare(b.start) ||
+        a.end.localeCompare(b.end),
+    );
 }
 
 export function disciplineRows(data: Directory, classes: ClassDetails[]) {

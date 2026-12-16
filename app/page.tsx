@@ -2,7 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { Hero, SectionTitle } from "@/components/layout/sections";
 import { FirstVisit } from "@/components/layout/intro";
 import { DisciplineList } from "@/components/disciplines";
-import { WeeklyList } from "@/components/timetable";
+import { WeekOverview } from "@/components/timetable";
 import { ActionLink } from "@/components/ui/action";
 import { classes, disciplines } from "@/lib/content";
 import { pageMetadata, websiteJsonLd } from "@/lib/seo";
@@ -31,26 +31,32 @@ export default function Home() {
               Full timetable <ArrowRight aria-hidden size={20} />
             </ActionLink>
           </div>
-          <WeeklyList classes={classes} compact />
+          <WeekOverview classes={classes} />
         </section>
       )}
       <FirstVisit />
       <section className="wrap section split">
-        <SectionTitle label="About the collective">
-          Independent clubs, local people
+        <SectionTitle label="About the project">
+          Independent clubs, local people.
         </SectionTitle>
         <div className="reading space-y-5">
           <p className="intro">
-            We bring local class information together so you can see what’s
-            happening in both villages. Each club runs its own sessions and
-            sets its own arrangements for visitors.
+            We bring independent martial arts clubs across Shefford and the
+            surrounding villages together in one place. Our aim is to make local
+            training easier to discover and help more people get involved. Each
+            club retains its own identity, instructors and membership
+            arrangements.
+          </p>
+          <p className="support border-t border-divider pt-4">
+            Our area covers Shefford, Clifton, Campton, Meppershall and
+            Chicksands.
           </p>
           <div className="actions">
             <ActionLink href="/clubs">
               Find a club <ArrowRight aria-hidden size={20} />
             </ActionLink>
             <ActionLink href="/about" variant="text">
-              About the collective <ArrowRight aria-hidden size={18} />
+              About the project <ArrowRight aria-hidden size={18} />
             </ActionLink>
           </div>
         </div>

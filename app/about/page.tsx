@@ -9,12 +9,12 @@ export const metadata = pageMetadata(sections.about);
 export default function About() {
   return (
     <>
-      <PageIntro title="About the collective">
-        Shefford &amp; Clifton Martial Arts is a local guide for people looking
-        for somewhere to train in these two Bedfordshire villages.
+      <PageIntro title="About the project">
+        Shefford Martial Arts helps people find independent clubs in Shefford
+        and the surrounding villages in Bedfordshire.
       </PageIntro>
       <section className="wrap section split">
-        <h2 className="heading">Why bring clubs together?</h2>
+        <h2 className="heading">Independent clubs, local people.</h2>
         <div className="reading prose-flow">
           <p>
             It’s easy to pass a village hall every day without knowing what

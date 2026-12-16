@@ -33,6 +33,7 @@ test("review fixtures cannot be published accidentally", () => {
 
 test("classes require published, linked entities", () => {
   const data = structuredClone(review);
+  data.sessions = data.sessions.slice(0, 2);
   for (const items of Object.values(data))
     for (const item of items) Object.assign(item, approved);
   assert.equal(publicDirectory(data).sessions.length, 2);
@@ -105,6 +106,9 @@ test("launch metadata and WebSite JSON-LD use the same canonical URL", () => {
   assert.equal(meta.openGraph.url, schema.url);
   assert.equal(meta.twitter.title, meta.title);
   assert.equal(schema["@type"], "WebSite");
+  assert.equal(schema.name, "Shefford Martial Arts");
+  assert.equal(meta.openGraph.siteName, schema.name);
+  assert.equal(meta.title, "Shefford Martial Arts | Local Clubs & Classes");
 });
 
 test("semantic text, focus and control colours meet AA contrast thresholds", () => {
@@ -168,9 +172,9 @@ test("source checks and instructor approval are independent", () => {
     assert.deepEqual(publicDirectory(copy)[key], []);
   for (const items of Object.values(copy))
     for (const item of items) Object.assign(item, approved);
-  assert.equal(publicDirectory(copy).sessions.length, 2);
+  assert.equal(publicDirectory(copy).sessions.length, copy.sessions.length);
   delete copy.sessions[0].instructorApproval;
-  assert.equal(publicDirectory(copy).sessions.length, 1);
+  assert.equal(publicDirectory(copy).sessions.length, copy.sessions.length - 1);
 });
 
 test("draft review is explicit outside local development and cannot enable launch", () => {
@@ -193,28 +197,135 @@ test("draft review is explicit outside local development and cannot enable launc
   }
 });
 
-test("review classes resolve the two listings, keeping training and session times distinct", () => {
+test("all draft sessions resolve and stay private, including source-verified clubs", () => {
   const rows = classDetails(listings);
-  assert.deepEqual(
-    rows.map(({ session, venue }) => [
-      session.day,
-      venue.town,
-      session.start,
-      session.end,
-    ]),
-    [
-      ["Monday", "Shefford", "18:30", "19:30"],
-      ["Tuesday", "Clifton", "19:30", "21:30"],
-    ],
-  );
-  assert.deepEqual(rows[1].session.training, { start: "19:45", end: "21:15" });
-  assert.equal(rows[0].session.level, undefined);
-  assert.equal(rows[0].club.website, undefined);
-  assert.equal(rows[1].club.website, "https://www.enso-jujitsu.co.uk/");
-  assert.deepEqual(
-    disciplineRows(listings, [...rows, ...rows]).map((item) => item.location),
-    ["Shefford", "Clifton"],
-  );
+  assert.equal(rows.length, listings.sessions.length);
+  assert.equal(listings.clubs.length, 9);
+  for (const [kind, items] of Object.entries(listings)) {
+    assert.equal(new Set(items.map((item) => item.id)).size, items.length);
+    for (const item of items) {
+      assert.equal(item.publication, "draft");
+      if (kind !== "disciplines")
+        assert.equal(item.instructorApproval, "pending");
+      if (item.verification === "verified") assert.ok(item.source.urls.length);
+    }
+  }
   for (const items of Object.values(publicDirectory(listings)))
     assert.deepEqual(items, []);
+  const enso = rows.find((r) => r.club.id === "enso");
+  assert.deepEqual(enso.session.training, { start: "19:45", end: "21:15" });
+  assert.equal(enso.club.website, "https://www.enso-jujitsu.co.uk/");
+  assert.equal(
+    rows.find((r) => r.club.id === "shefford").club.website,
+    undefined,
+  );
+});
+
+test("a single TAGB profile spans both villages and loses only withheld venues", () => {
+  const data = structuredClone(listings);
+  for (const items of Object.values(data))
+    for (const item of items) Object.assign(item, approved);
+  const tagb = data.clubs.filter((c) => c.id === "tagb");
+  assert.equal(tagb.length, 1);
+  const sessions = (d) =>
+    classDetails(d)
+      .filter((r) => r.club.id === "tagb")
+      .map((r) => [r.venue.town, r.session.start]);
+  assert.deepEqual(sessions(data), [
+    ["Campton", "18:00"],
+    ["Shefford", "18:00"],
+    ["Shefford", "19:00"],
+  ]);
+  data.venues.find((v) => v.id === "campton").instructorApproval = "pending";
+  const visible = publicDirectory(data);
+  assert.deepEqual(sessions(visible), [
+    ["Shefford", "18:00"],
+    ["Shefford", "19:00"],
+  ]);
+  assert.deepEqual(visible.clubs.find((c) => c.id === "tagb").venueIds, [
+    "stma",
+  ]);
+  tagb[0].instructorApproval = "pending";
+  assert.deepEqual(sessions(publicDirectory(data)), []);
+});
+
+test("shared disciplines keep clubs distinct and locations unique", () => {
+  const rows = classDetails(listings);
+  const clubs = (id) =>
+    [
+      ...new Set(
+        rows.filter((r) => r.discipline.id === id).map((r) => r.club.id),
+      ),
+    ].sort();
+  assert.deepEqual(clubs("taekwondo"), ["itf", "tagb"]);
+  assert.deepEqual(clubs("karate"), ["atsk", "jksk"]);
+  assert.deepEqual(clubs("muay-thai"), ["krusader", "shefford"]);
+  const arts = disciplineRows(listings, rows);
+  assert.equal(
+    arts.find((r) => r.discipline.id === "karate").location,
+    "Shefford",
+  );
+  assert.equal(
+    arts.find((r) => r.discipline.id === "muay-thai").location,
+    "Shefford · Meppershall",
+  );
+  assert.equal(
+    arts.some((r) => r.location.includes("Chicksands")),
+    false,
+  );
+  assert.deepEqual(
+    classDetails(review)
+      .filter((r) => r.club.id === "three")
+      .map((r) => r.discipline.id),
+    ["mt", "tk"],
+  );
+});
+
+test("weekly sessions sort by weekday, start and finish even when input is reversed", () => {
+  const data = structuredClone(listings);
+  data.sessions.reverse();
+  const rows = classDetails(data);
+  assert.deepEqual(
+    rows.map(({ session: s }) => s.day + " " + s.start + "–" + s.end),
+    [
+      "Monday 14:30–16:00",
+      "Monday 18:00–19:00",
+      "Monday 18:00–19:00",
+      "Monday 18:30–19:30",
+      "Monday 18:30–19:30",
+      "Tuesday 19:30–21:00",
+      "Tuesday 19:30–21:30",
+      "Wednesday 18:00–19:00",
+      "Wednesday 19:00–20:00",
+      "Thursday 19:15–20:45",
+      "Thursday 19:30–21:30",
+      "Sunday 10:00–10:45",
+      "Sunday 11:00–11:45",
+      "Sunday 11:45–12:30",
+      "Sunday 18:30–20:00",
+      "Sunday 18:30–21:00",
+    ],
+  );
+});
+
+test("disputed arrangements and other branches stay out of the local offer", () => {
+  const rows = classDetails(listings);
+  const local = rows.find((row) => row.club.id === "shefford");
+  assert.equal(local.session.verification, "pending");
+  assert.equal(local.session.ages, undefined);
+  assert.match(local.session.note, /provisional/);
+  const krusader = rows.filter((row) => row.club.id === "krusader");
+  assert.equal(krusader.length, 2);
+  assert.ok(
+    krusader.every(
+      (row) =>
+        row.venue.town === "Meppershall" &&
+        row.discipline.id === "muay-thai" &&
+        !row.instructors.length,
+    ),
+  );
+  assert.equal(
+    rows.find((row) => row.club.id === "jksk").instructors[0].id,
+    "tan",
+  );
 });

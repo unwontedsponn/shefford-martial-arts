@@ -32,7 +32,7 @@ export function SiteHeader() {
   ));
   return (
     <header className="masthead wrap">
-      <Link href="/" aria-label="Shefford & Clifton Martial Arts home">
+      <Link href="/" aria-label="Shefford Martial Arts home">
         <Brand />
       </Link>
       <nav className="desktop" aria-label="Main">

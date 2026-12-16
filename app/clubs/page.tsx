@@ -11,8 +11,8 @@ export default function Clubs() {
   return (
     <>
       <PageIntro title="Clubs">
-        Meet the independent clubs in Shefford and Clifton. Choose a club for
-        details of its instructor, venue and weekly training.
+        Meet the independent clubs in Shefford and the surrounding villages.
+        Choose a club for details of its instructor, venue and weekly training.
       </PageIntro>
       <div className="wrap section">
         {directory.clubs.length ? (

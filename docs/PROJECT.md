@@ -1,10 +1,10 @@
 # Project brief
 
-Shefford & Clifton Martial Arts is the agreed name for a shared local guide. Someone new to Bedfordshire should be able to find a nearby club, understand the practice, see when it meets and contact the right person. It should also help experienced students explore another discipline and help parents check suitability before visiting.
+Shefford Martial Arts is the agreed name for a shared local guide. Someone new to Bedfordshire should be able to find a nearby club, understand the practice, see when it meets and contact the right person. It should also help experienced students explore another discipline and help parents check suitability before visiting.
 
 ## Scope and independence
 
-The initial editorial leads are Muay Thai in Shefford and Japanese Ju Jitsu in Clifton. These pairings come from the brief and await instructor approval for publication. Treat both disciplines equally. Adults starting out, families, experienced practitioners, new residents and people interested in fitness, culture or personal development should all feel welcome.
+The guide covers Shefford and the surrounding villages. Initial coverage includes Clifton, Campton, Meppershall and Chicksands. The coverage statement describes the area of interest. Only locations with resolved sessions appear as training options. Add nearby places through venue records as the directory grows. Adults starting out, families, experienced practitioners, new residents and people interested in fitness, culture or personal development should all feel welcome.
 
 Each club owns its teaching, fees, membership, venue arrangements and enquiries. Never imply joint ownership, accreditation, shared membership or endorsement. The website has no premises. Cross-training and community events are possible later, as is a separate academy project if circumstances change. No such arrangements are confirmed.
 
@@ -18,7 +18,7 @@ Use strict local data and stable IDs. Keep the following entities separate.
 | Club | Public identity and slug, disciplines and venues by ID, optional pricing and authorised contact routes |
 | Instructor | Approved public name, club IDs and optional contact details |
 | Venue | Named place, town, optional address and contact information |
-| Session | Weekly local day, 24-hour start and end in Europe/London, age group, experience level, linked club, venue, discipline, instructors and optional price |
+| Session | Weekly local day, 24-hour start and end in Europe/London, optional age group, experience level and attendance note, linked club, venue, discipline, instructors and optional price |
 
 The relationships support several clubs per art, multiple venues and instructors working across clubs. Each entity can carry approved photos with alternative text or video with captions. Confirm exceptions such as school holidays with clubs before showing calendar dates.
 
@@ -28,23 +28,16 @@ The relationships support several clubs per art, multiple venues and instructors
 4. Use `lib/content.ts` for visible content. Outside local development and explicit private preview builds, `publicDirectory` removes hidden references and omits sessions with unresolved or mismatched records. The timetable sorts by weekday and local start time. A separate training interval fits within the advertised session.
 5. Check stable IDs and slugs, time validity, venue changes and holiday exceptions regularly. Do not promote a private review build.
 
-## Phase 3 and outstanding approvals
+## Directory and review
 
-The homepage, discipline and club indexes, two discipline articles, two club profiles, timetable, beginner guide and About are implemented. The permanent style guide shares the site header, footer, hero, rows and class details. The stacked wordmark is approved. No launch has been authorised.
+The private preview shows nine proposed profiles, six discipline articles and 16 timetable entries across five days. A notice on every review page explains that participation has yet to be agreed. The [internal research notes](CLUB-RESEARCH.md) track contacts, sources, conflicts and outstanding questions for each club. No instructor has approved publication.
 
-### Shefford Muay Thai
+- Use one profile for a club teaching across villages. TAGB links to both Campton and Shefford. JKSK shares the Shefford Town Memorial Association venue with TAGB. A venue can host unrelated clubs.
+- Group both Taekwondo clubs under one discipline, explaining each association on its profile. Link JKSK and ATSK to Karate, and both Shefford Muay Thai and Krusader to Muay Thai. List only confirmed local offerings from larger organisations.
+- Each session points to a single club, venue and discipline, with zero or more named instructors. Leave missing ages and levels absent. Never infer the local teacher from a school leader or venue contact.
+- Keep distinct time windows for different groups, including the two Sunday Tai Chi finishes. Mark the Shefford Muay Thai finish as provisional in review. Resolve the conflicting age and time evidence before approval.
 
-The project brief supplies the working name, Micky Marcantonio, a local village hall in Shefford, and Monday 18:30–19:30. Confirm the official club and venue names, address, times, minimum age, previous experience, equipment, prices, first-visit arrangements, instructor background and qualifications, approved contact route and any website or social links. Obtain permission for the listing and name before publication.
-
-### Enso Ju Jitsu
-
-Checked the club’s [homepage](https://www.enso-jujitsu.co.uk/), [class information](https://www.enso-jujitsu.co.uk/classes/) and [Ju Jitsu overview](https://www.enso-jujitsu.co.uk/ju-jitsu/). The club describes Lee Alexander Renshi’s background and grade. At All Saints Church Hall in Clifton the Tuesday session runs 19:30–21:30, including preparation and clearing away. Training runs 19:45–21:15. The club advertises a free first visit and welcomes observers. The independent website remains the primary contact route.
-
-Obtain instructor approval for the profile, grade, venue, suitability, timetable and newcomer information. Recheck time-sensitive facts before launch. Regular fees and any separate contact details are omitted. Use the official site for changes.
-
-### Next steps
-
-Confirm the responsible editor, review dates, domain and hosting access controls before the launch checklist. Other disciplines, booking, payments and accounts remain outside scope.
+Confirm the responsible editor, review dates, domain and hosting access controls before launch. Booking, payments and accounts remain outside scope.
 
 ## Privacy and safeguarding
 

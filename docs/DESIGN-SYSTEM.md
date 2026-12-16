@@ -1,6 +1,6 @@
 # Athletic design system
 
-Shefford & Clifton Martial Arts uses the Athletic direction selected in visual review. Burgundy & Ivory, Barlow Condensed, DM Sans, square controls and the photography-free layout are agreed. Keep the confident sporting character approachable through concise copy, open layouts and equal prominence for each discipline. Wordmark 02 (Stacked) is the primary identity. The small typographic ampersand remains the browser icon.
+Shefford Martial Arts uses the Athletic direction selected in visual review. Burgundy & Ivory, Barlow Condensed, DM Sans, square controls and the photography-free layout are agreed. Keep the confident sporting character approachable through concise copy, open layouts and equal prominence for each discipline. Wordmark 02 (Stacked) is the primary identity. A simple ivory S on Burgundy is the browser icon.
 
 ## Influences
 
@@ -8,7 +8,7 @@ Read-only review of the [personal portfolio](https://www.benspooner.co.uk/) repo
 
 ## Wordmark and permanent reference
 
-Use `Brand` in the shared header and footer. The location line is set in DM Sans above bold Barlow Condensed MARTIAL ARTS. Use Ink and Burgundy on Ivory, reversing both lines to Ivory in the footer. Keep the text readable at narrow widths. The root layout preloads only the local Latin WOFF2 files for Barlow Condensed Bold and variable DM Sans, with licences in `app/fonts`.
+Use `Brand` in the shared header and footer. The SHEFFORD line is set in DM Sans above bold Barlow Condensed MARTIAL ARTS. Use Ink and Burgundy on Ivory, reversing both lines to Ivory in the footer. Keep the text readable at narrow widths. The root layout preloads only the local Latin WOFF2 files for Barlow Condensed Bold and variable DM Sans, with licences in `app/fonts`.
 
 Open `/style-guide` directly in any environment. This is an unauthenticated internal reference. Anyone who knows the URL can read it. Use the same components as the site, keep examples labelled and fictional, and never include draft listings, private contacts or sensitive notes. Update the specimens whenever shared behaviour or tokens change. The route stays out of public navigation and the sitemap, with noindex and no crawl block.
 
@@ -20,7 +20,10 @@ Use one header and footer across all pages. Put About in the footer. The guide h
 - Use bold uppercase Barlow Condensed for display, page titles, major headings and discipline names in the listings. Use sentence-case DM Sans for smaller headings, instructor details, timetable days and controls. Keep supporting metadata quiet. Avoid repeating a display treatment in ordinary class information.
 - Give each discipline a single horizontal link with origin, introduction, location and a consistent end arrow. At narrower widths reflow the description and location around the name. Use a subtle full-row background on hover and keyboard focus, plus an outline for keyboard users. Leave rows unnumbered so they read as equally weighted choices.
 - Keep site and guide spacing independent. Site sections use 48–80px of fluid vertical padding. The discipline list ends on a divider and shares the following section’s spacing. The hero uses 48–100px. The reference area scopes its section padding to 40–64px for closer comparison. All figures assume the default root size.
-- The homepage and discipline pages use compact weekly rows. The timetable adds venue, suitability and any separate training interval. Keep day, session time, club and town together on mobile. Club profiles show only known fields and available website links.
+- The homepage pairs start times with discipline names in one row per active day. Use a restrained coverage line in About. Keep the proposal notice above the header in review builds only.
+- Show several training locations in the same discipline row. The club index lists each club once with its towns, disciplines and days. Use DM Sans for club names and reserve the condensed display face for major headings and discipline names.
+- The full timetable groups by weekday with visible times, venues, known eligibility and any separate training interval. Use native labelled selects for discipline and location, a clear button and an announced count or empty result. Keep the full list readable without JavaScript. Compact discipline rows and full timetable rows link to stable session IDs on the relevant club profile.
+- The guide demonstrates shared disciplines, multiple venues, a club teaching two arts, both weekly layouts, filters and linked class details using fictional fixtures.
 
 ## Tokens and scales
 

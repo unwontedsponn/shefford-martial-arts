@@ -8,7 +8,10 @@ type Media =
   | { kind: "video"; src: string; captions: string; title: string };
 
 type Provenance = {
-  source?: { kind: "brief" | "club website" | "editorial"; urls?: string[] };
+  source?: {
+    kind: "brief" | "club website" | "editorial";
+    urls?: readonly string[];
+  };
   instructorApproval?: "pending" | "approved";
 };
 
@@ -68,9 +71,9 @@ export type Session = Publication &
     disciplineId: string;
     venueId: string;
     instructorIds: string[];
-    ages: string;
+    ages?: string;
     level?: string;
-    ageNote?: string;
+    note?: string;
     training?: { start: string; end: string };
     pricing?: string;
   };

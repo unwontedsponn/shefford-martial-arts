@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { reviewing } from "@/lib/content";
 import { siteName } from "@/lib/site-config";
 import { SiteHeader } from "@/components/layout/navigation";
 import { SiteFooter } from "@/components/layout/sections";
@@ -28,6 +29,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a className="skip" href="#main">
           Skip to content
         </a>
+        {reviewing && (
+          <aside className="bg-secondary py-2">
+            <p className="wrap text-sm">
+              <strong>Private preview</strong> · This independent community
+              guide is a proposal. Club participation has yet to be agreed.
+            </p>
+          </aside>
+        )}
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />
