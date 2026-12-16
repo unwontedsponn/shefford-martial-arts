@@ -36,3 +36,15 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+## Shefford & Clifton Martial Arts
+
+- Read `README.md` and the relevant guide in `docs/`. Update them when decisions, commands or release behaviour change.
+- Help people discover independent local clubs. Use British English and a welcoming tone. Never invent schedules, instructors, credentials, affiliations, contact details or outcomes. Use labelled fictional listings only in the permanent style guide.
+- Keep the root App Router, strict TypeScript, npm lockfile and Tailwind 4 Turbopack integration. Prefer static Server Components, small interactive boundaries, native HTML and typed local data. Justify new dependencies. Avoid speculative services and third-party requests.
+- Reuse `components/` and semantic tokens from `app/globals.css`. Preserve Burgundy & Ivory, mobile-first layouts, fluid typography and reduced motion. No stock, generated or placeholder media. Use the selected Athletic identity with square controls, Barlow Condensed for major headings and discipline names, and DM Sans for smaller headings and interface text. Use Wordmark 02 (Stacked) in the shared header and footer.
+- Target WCAG 2.2 AA. Verify keyboard flow, visible focus, control names, errors, contrast, zoom and reflow at 320, 390, 768, 1024 and 1440px. Check the hero, full-row discipline links and weekly timetable. Profile production builds against the targets in `docs/SEO.md`.
+- Only verified and published entities may reach public output. Filter relationships with `publicDirectory`. Use central metadata and canonical helpers. Require explicit instructor approval for local club data, even for source-verified records. Use the filtered server data in `lib/content.ts`. Keep previews private and noindex and sitemaps restricted to approved pages. Never assume a domain or enable launch implicitly.
+- Maintain `/style-guide` as a directly accessible, unauthenticated design reference in every build. Keep it out of public navigation and sitemaps. Allow crawling and preserve noindex. Never put sensitive or real draft records there. Update examples alongside shared components and tokens.
+- Protect instructor privacy and children’s safeguarding. Obtain permission for identifiable details or media. No secrets, tracking or form collection in review examples.
+- Run `npm run check` and `npm run build`. Check the production guide returns 200 with noindex and withheld profiles return 404. Inspect indexing headers and verify browser behaviour after visual changes. Report actual checks and limitations.

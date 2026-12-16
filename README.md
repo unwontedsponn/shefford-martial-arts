@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Shefford & Clifton Martial Arts
 
-## Getting Started
+A local guide to independent martial arts clubs in Bedfordshire. The Athletic design uses Wordmark 02 (Stacked), Barlow Condensed, DM Sans and Burgundy & Ivory. Real listings are available for private review. Publication and indexing remain off.
 
-First, run the development server:
+## Local review
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Use npm and Node 22.13+ on the 22 line or Node 24 LTS. The tests use Node’s built-in TypeScript stripping and ESLint 10 requires a recent Node release.
+
+```sh
+npm ci
+npm run dev -- --hostname 127.0.0.1
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [the homepage](http://localhost:3000) to browse disciplines, clubs, the weekly timetable, first-visit guidance and About. Local development renders the real drafts. Keep the development server on loopback.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The [living style guide](http://localhost:3000/style-guide) is permanent. It works by direct URL in development and production without sign-in. It is unlinked from site navigation, crawlable, noindex and excluded from the sitemap. Use only public-safe examples there.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Commands
 
-## Learn More
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Run the development server |
+| `npm run lint` | ESLint with Next.js and TypeScript rules |
+| `npm run typecheck` | Generate route types, then run strict TypeScript without emitting files |
+| `npm test` | Node tests for relationships, publication, SEO and colour contrast |
+| `npm run check` | Lint, type-check and run tests |
+| `npm run build` | Build the static App Router pages and metadata routes |
+| `npm start -- --hostname 127.0.0.1` | Serve the last build locally after stopping dev or selecting a different port |
 
-To learn more about Next.js, take a look at the following resources:
+Run `npm run check` and `npm run build` before handover. Next’s CSS workers need local port access during builds. Use a supported Node version if npm reports engine warnings. The TypeScript test runner may print experimental or module detection notices.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Environment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+No environment file is needed. A default build filters out unapproved listings and returns 404 for their detail pages. Leave indexing settings unset for local work. Set `SITE_ENV=preview` on any future preview and enable the hosting provider’s private access controls before sharing. Never serve a production build on a preview hostname or expose `next dev`. All settings are server-only.
 
-## Deploy on Vercel
+| Setting | Launch behaviour |
+| --- | --- |
+| `PRIVATE_REVIEW` | Only enable on a protected preview. Blocks indexing when set to `true` |
+| `SITE_ENV` | Only the exact value `production` can open the gate in a production build |
+| `SITE_URL` | Confirmed, bare HTTPS origin, without credentials, query, path or fragment |
+| `ENABLE_INDEXING` | Must explicitly equal `true` |
+| `VERCEL_ENV` | When supplied by Vercel, must also equal `production` |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+For a local production-mode review with the real drafts, leave `ENABLE_INDEXING` unset and run both commands with the same settings.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```sh
+SITE_ENV=preview PRIVATE_REVIEW=true npm run build
+SITE_ENV=preview PRIVATE_REVIEW=true npm start -- --hostname 127.0.0.1 --port 3100
+```
+
+Review builds embed draft text in static files. These flags do not provide access control. Never promote review output to a public host. Stop the server and run a fresh default build afterwards. Use the same configuration at build and runtime. Rebuild after changes. Follow [the launch checklist](docs/SEO.md) before changing that.
+
+## Project map
+
+- `app/` contains routes, local fonts and licences, global tokens, component styles and the homepage. Design reference specimens live under `app/style-guide/`.
+- `components/` holds shared layout, UI, discipline, club and timetable views.
+- `types/`, `data/` and `lib/directory.ts` describe the content and relationship checks. Real drafts live in `data/listings.ts`. The style guide uses only `data/review.ts` specimens.
+- `lib/site-config.ts`, `lib/pages.ts` and `lib/seo.ts` govern launch settings and metadata. The App Router serves robots, sitemap and the temporary typographic icon.
+- `lib/content.ts` selects the visible directory. `proxy.ts` checks detail URLs before streaming.
+- `tests/` holds dependency-free Node tests.
+
+Read [Project](docs/PROJECT.md), [Design system](docs/DESIGN-SYSTEM.md), [SEO and release checks](docs/SEO.md) and [agent guidance](AGENTS.md).

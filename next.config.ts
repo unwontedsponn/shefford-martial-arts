@@ -1,7 +1,16 @@
+import { origin } from "./lib/site-config";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  devIndicators: false,
+  async headers() {
+    return [
+      {
+        source: origin ? "/style-guide/:path*" : "/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+    ];
+  },
   experimental: {
     agentFeedback: true,
   },
